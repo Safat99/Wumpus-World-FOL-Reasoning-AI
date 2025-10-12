@@ -2,7 +2,8 @@ from wumpus.puzzle_parser import PuzzleParser
 from wumpus.knowledge_base import KnowledgeBase
 from wumpus.inference_engine import InferenceEngine
 from wumpus.output_writer import OutputWriter
-
+from wumpus.knowledge_base_fol import KnowledgeBaseFOL, KBConfig
+from wumpus.inference_engine_fol import InferenceEngineFOL
 
 class MainApplication:
     def __init__(self, file_path: str):
@@ -26,14 +27,19 @@ class MainApplication:
         print("---- Building Knowledge Base -----")
         
         # pass grid_size and arrows so the KB/engine know K
-        self.kb = KnowledgeBase(self.parser.path, self.parser.grid_size, self.parser.num_of_arrows)
-        self.rules = self.kb.get_rules()
+        # self.kb = KnowledgeBase(self.parser.path, self.parser.grid_size, self.parser.num_of_arrows)
+        # self.rules = self.kb.get_rules()
+        
+        cfg = KBConfig(grid_size=self.parser.grid_size, arrows=self.parser.num_of_arrows)
+        self.kb = KnowledgeBaseFOL(self.parser.path, cfg)
+        
         return self.kb
         
     # Step 3: run Inference Engine
     def run_inference(self):
         print("------ Running Inference Engine ----------")
-        self.engine = InferenceEngine(self.kb, self.parser.grid_size, self.parser.query)
+        # self.engine = InferenceEngine(self.kb, self.parser.grid_size, self.parser.query)
+        self.engine = InferenceEngineFOL(self.kb.get_clauses(), self.parser.grid_size, self.parser.query)
         self.result, self.trace = self.engine.solve_query()
         return self.result, self.trace
 

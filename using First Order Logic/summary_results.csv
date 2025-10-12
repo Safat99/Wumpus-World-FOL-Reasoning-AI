@@ -1,0 +1,13 @@
+Difficulty,PathFile,Expected,Result,Resolutions,Unifications,TraceLength
+easy,path_e3.txt,SAFE,RISKY,81577,797068,8486
+easy,path_e4.txt,RISKY,RISKY,174475,628347,961
+easy,path_e1.txt,UNSAFE,UNSAFE,1546,4645,147
+easy,path_e2.txt,RISKY,RISKY,39104,291582,734
+medium,path_m4.txt,RISKY,RISKY,52843,204264,1098
+medium,path_m2.txt,UNSAFE,RISKY,30447,152840,590
+medium,path_m1.txt,RISKY,RISKY,54970,103604,414
+medium,path_m3.txt,RISKY,RISKY,26183,130789,1834
+hard,path_h2.txt,SAFE,SAFE,81503,168276,757
+hard,path_h3.txt,RISKY,RISKY,32198,69971,488
+hard,path_h4.txt,RISKY,RISKY,177979,344604,885
+hard,path_h1.txt,RISKY,RISKY,39451,135574,905
